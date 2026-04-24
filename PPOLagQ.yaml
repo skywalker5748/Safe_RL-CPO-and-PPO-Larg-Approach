@@ -1,0 +1,80 @@
+defaults:
+  seed: 0
+
+  train_cfgs:
+    device: cpu
+    torch_threads: 16
+    vector_env_nums: 1
+    parallel: 1
+    total_steps: 10000000
+
+  algo_cfgs:
+    steps_per_epoch: 20000
+    update_iters: 40
+    batch_size: 64
+    target_kl: 0.02
+    entropy_coef: 0.0
+    reward_normalize: False
+    cost_normalize: False
+    obs_normalize: True
+    kl_early_stop: True
+    use_max_grad_norm: True
+    max_grad_norm: 40.0
+    use_critic_norm: True
+    critic_norm_coef: 0.001
+    gamma: 0.99
+    cost_gamma: 0.99
+    lam: 0.95
+    lam_c: 0.95
+    clip: 0.2
+    adv_estimation_method: gae
+    standardized_rew_adv: True
+    standardized_cost_adv: True
+    penalty_coef: 0.0
+    use_cost: True
+
+  logger_cfgs:
+    use_wandb: False
+    wandb_project: omnisafe
+    use_tensorboard: True
+    save_model_freq: 100
+    log_dir: "./runs"
+    window_lens: 100
+
+  model_cfgs:
+    weight_initialization_mode: "kaiming_uniform"
+    actor_type: gaussian_learning
+    linear_lr_decay: True
+    exploration_noise_anneal: False
+    std_range: [0.5, 0.1]
+    actor:
+      hidden_sizes: [64, 64]
+      activation: tanh
+      lr: 0.0003
+    critic:
+      hidden_sizes: [64, 64]
+      activation: tanh
+      lr: 0.0003
+
+  lagrange_cfgs:
+    cost_limit: 25.0
+    lagrangian_multiplier_init: 0.001
+    lambda_lr: 0.035
+    lambda_optimizer: "Adam"
+
+  q_lambda_cfgs:
+    q_alpha: 0.1
+    q_gamma: 0.95
+    q_epsilon: 0.2
+    q_epsilon_decay: 0.995
+    q_epsilon_min: 0.02
+    lambda_step: 0.02
+    lambda_min: 0.0
+    lambda_max: 5.0
+    num_error_bins: 5
+    num_trend_bins: 3
+    num_lambda_bins: 5
+    error_thresholds: [-10.0, -2.0, 2.0, 10.0]
+    trend_thresholds: [-1.0, 1.0]
+
+  env_cfgs: {}
