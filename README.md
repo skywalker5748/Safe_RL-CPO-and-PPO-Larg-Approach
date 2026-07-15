@@ -1,81 +1,46 @@
-# Safe_RL-CPO-and-PPO-Larg-Approach
+# Safe Reinforcement Learning: CPO and PPO-Lagrangian-Q
 
-MECHENG 599 Final Project
+University of Michigan MECHENG 599 final project exploring reward–safety tradeoffs in constrained reinforcement learning. The repository contains two custom experiment implementations built around the OmniSafe ecosystem:
 
-## Overview
+- `ManualCPOV1.py` — a manual Constrained Policy Optimization experiment implementation
+- `PPOLagQV2.py` — a PPO-Lagrangian variant that updates the Lagrange multiplier with a Q-table-based rule
 
-This project studies Safe Reinforcement Learning using constrained optimization methods.  
-We compare two representative algorithms:
+## Research questions
 
-- **CPO** (Constrained Policy Optimization)
-- **PPO-Lagrangian** (PPO-Lag)
+- How do trust-region constraints and penalty-based updates differ in reward and cost behavior?
+- How sensitive are the approaches to hyperparameters and environment dynamics?
+- When does stricter cost control trade off against task reward?
 
-The objective is to evaluate how different constraint-handling strategies affect:
+## Experiment targets
 
-- Reward performance
-- Safety cost satisfaction
-- Training stability
-- Sensitivity to hyperparameters
+The configuration files target Safety-Gymnasium velocity tasks, including SafetySwimmerVelocity and SafetyHopperVelocity variants. The YAML files are the source of truth for run parameters; inspect them before launching a long experiment.
 
----
+## Repository structure
 
-## Algorithms
+```text
+ManualCPOV1.py   Custom CPO experiment implementation
+ManualCPO.yaml   CPO configuration
+PPOLagQV2.py     PPO-Lagrangian-Q experiment implementation
+PPOLagQ.yaml     PPO-Lagrangian-Q configuration
+```
 
-### CPO
+## Setup
 
-CPO solves a constrained trust-region optimization problem at each update step.  
-It attempts to satisfy constraints more strictly during training.
+Create an isolated Python environment and install versions of OmniSafe, PyTorch, and Safety-Gymnasium that are mutually compatible. The code depends on internal OmniSafe interfaces, so pinning a known-good environment is recommended before reproducing results.
 
-### PPO-Lagrangian
-
-PPO-Lag converts the constrained problem into a penalty-based objective.
-
-
-## Experiment Setup
-
-Benchmark framework:
-
-- OmniSafe https://github.com/PKU-Alignment/omnisafe
-
-Environments:
-
-- SafetySwimmerVelocity-v1
-- SafetyHopperVelocity-v1
-
-Training settings:
-
-- 3 random seeds
-- 4M environment steps
-- Cost limit = 25
-- MLP policy network (256,256)
-
----
-
-## Results Summary
-
-Main observations:
-
-- **PPO-Lag** usually achieves higher reward performance.
-- **CPO** tends to control cost more conservatively.
-- PPO-Lag may show oscillation in multiplier updates.
-- CPO can become unstable in harder environments due to approximation errors.
-
----
-
-## Repository Structure
+Example launch pattern:
 
 ```bash
-runs/        # training logs
-plots/       # result figures
-scripts/     # experiment scripts
-README.md
+python ManualCPOV1.py --config ManualCPO.yaml
+python PPOLagQV2.py --config PPOLagQ.yaml
+```
 
+Review each script's argument handling before running; long training jobs should first be validated with a reduced step count and one seed.
 
-Author
+## Portfolio notes
 
-Tianyou Xu
-Weijia Zhao
-Yipeng Liu
-Yanran Xu
-University of Michigan
-MECHENG 599
+This repository highlights constrained policy optimization, Lagrangian safety control, experiment configuration, and analysis of reward–cost tradeoffs. It does not claim that the implementations are drop-in replacements for current OmniSafe baselines.
+
+## Team
+
+Tianyou Xu, Weijia Zhao, Yipeng Liu, and Yanran Xu — University of Michigan.
